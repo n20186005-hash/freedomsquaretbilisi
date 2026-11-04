@@ -37,9 +37,9 @@ const g = guideUi[locale];
 const localizedName =
   locale === 'en' ? ATTRACTION.nameEn : locale === 'ru' ? ATTRACTION.nameRu : ATTRACTION.name;
 
-const heroImage = '/images/square-context-concept.svg';
-const nightImage = '/images/city-evening-concept.svg';
-const ogImagePath = '/images/square-context-concept-1200x630.png';
+const heroImage = '/images/freedom-square-tbilisi-hero.jpg';
+const nightImage = '/images/freedom-square-tbilisi-night.jpg';
+const ogImagePath = heroImage;
 const ogImage = `${SITE_URL}${ogImagePath}`;
 
 const path = LOCALE_PATHS[locale];
@@ -189,8 +189,8 @@ const faqSchema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="848" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -202,8 +202,7 @@ const faqSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-
-    <script is:inline defer src="/analytics.js"></script>
+    <script is:inline defer src="/site.js"></script>
   </head>
   <body>
     <div class="site-shell" id="top">
@@ -233,7 +232,7 @@ const faqSchema = {
       <main>
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-media">
-            <img src={heroImage} alt={heroImgAlt} width="1600" height="1000" {...{ fetchpriority: 'high' }} />
+            <img src={heroImage} alt={heroImgAlt} width="1280" height="848" {...{ fetchpriority: 'high' }} />
           </div>
           <div class="hero-ring r1"></div><div class="hero-ring r2"></div>
           <div class="container hero-content">
@@ -255,7 +254,7 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <div class="photo-credit">{t.photoCreditLabel}: {t.photoCreditAuthor}</div>
+          <div class="photo-credit">{t.photoCreditLabel}: <a href="https://commons.wikimedia.org/wiki/File:Freedom_Square,_Tbilisi.jpg" target="_blank" rel="noopener noreferrer">{t.photoCreditAuthor}</a></div>
         </section>
 
         <section class="section about" id="about">
@@ -313,14 +312,14 @@ const faqSchema = {
         <section class="photo-break" aria-label="square at night">
           <div class="photo-grid">
             <figure>
-              <img src={nightImage} alt={nightImgAlt} width="1200" height="1000" loading="lazy" />
-              <figcaption>{t.photoCreditLabel}: {t.photoCreditAuthorNight}</figcaption>
+              <img src={nightImage} alt={nightImgAlt} width="1600" height="1200" loading="lazy" />
+              <figcaption>{t.photoCreditLabel}: <a href="https://commons.wikimedia.org/wiki/File:Freedom_Square_at_night,_Tbilisi,_Georgia.jpg" target="_blank" rel="noopener noreferrer">{t.photoCreditAuthorNight}</a></figcaption>
             </figure>
             <div class="photo-copy">
               <span class="eyebrow">{t.photoBreakEyebrow}</span>
               <h2>{t.photoBreakTitle}</h2>
               <p>{t.photoBreakText}</p>
-              <a class="btn btn-ghost" href="#sources">{t.photoBreakBtn}</a>
+              <a class="btn btn-ghost" href="https://commons.wikimedia.org/wiki/File:Freedom_Square_at_night,_Tbilisi,_Georgia.jpg" target="_blank" rel="noopener noreferrer">{t.photoBreakBtn}</a>
             </div>
           </div>
         </section>
@@ -471,13 +470,6 @@ const faqSchema = {
               <a href={GOVT_TOURISM_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.govTravel}</a>
               <a href={GOVT_CITY_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.city}</a>
               <a href={NATIONAL_MUSEUM_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.museum}</a>
-            </div>
-          </div>
-          <div class="cookie-panel" id="cookie-settings" aria-live="polite" data-consent-messages={JSON.stringify(t.consentMessages)}>
-            <p>{t.cookiePanelText}</p><p id="consent-status" role="status">{t.consentMessages.off}</p><p><a href="https://policies.google.com/privacy">Google</a> · <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">Cloudflare Web Analytics</a></p>
-            <div class="consent-actions">
-              <button type="button" data-consent="granted">{t.cookieAccept}</button>
-              <button type="button" data-consent="denied">{t.cookieDecline}</button>
             </div>
           </div>
           <div class="disclaimer">{t.disclaimer} · {DOMAIN}</div>

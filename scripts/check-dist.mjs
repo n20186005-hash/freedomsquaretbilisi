@@ -26,15 +26,15 @@ if (!existsSync(htmlPath)) {
 }
 
 const html = await readFile(htmlPath, 'utf8');
-const analytics = await readFile(join(dist, 'analytics.js'), 'utf8');
-const controllerLinked = /<script[^>]*src="\/analytics\.js"/.test(html);
+const site = await readFile(join(dist, 'site.js'), 'utf8');
+const controllerLinked = /<script[^>]*src="\/site\.js"/.test(html);
 
 // --- 1. TDK / canonical / OG ---
 check('title contains entity + city', /<title>[^<]*თავისუფლების მოედანი[^<]*Freedom Square[^<]*<\/title>/.test(html));
 check('meta description present', /<meta name="description" content="[^"]{80,}"/.test(html));
 check('canonical absolute', /<link rel="canonical" href="https:\/\/freedomsquaretbilisi\.com\/"/.test(html));
-check('og:image absolute local PNG 1200x630', /<meta property="og:image" content="https:\/\/freedomsquaretbilisi\.com\/images\/square-context-concept-1200x630\.png"/.test(html));
-check('og:image dimensions 1200x630', /og:image:width" content="1200"/.test(html) && /og:image:height" content="630"/.test(html));
+check('og:image absolute local photo', /<meta property="og:image" content="https:\/\/freedomsquaretbilisi\.com\/images\/freedom-square-tbilisi-hero\.jpg"/.test(html));
+check('og:image dimensions 1280x848', /og:image:width" content="1280"/.test(html) && /og:image:height" content="848"/.test(html));
 check('og:image:alt present', /og:image:alt/.test(html));
 check('og:url absolute', /<meta property="og:url" content="https:\/\/freedomsquaretbilisi\.com\/"/.test(html));
 check('twitter:card summary_large_image', /twitter:card" content="summary_large_image"/.test(html));
@@ -57,7 +57,7 @@ if (graph) {
   check('TouristAttraction node present', Boolean(attraction));
   if (attraction) {
     check('attraction @id', attraction['@id'] === 'https://freedomsquaretbilisi.com/#attraction');
-    check('concept is not an attraction documentary image', !('image' in attraction));
+    check('attraction node omits image property', !('image' in attraction));
     check('no unsupported free/hours schema', !('isAccessibleForFree' in attraction) && !('openingHoursSpecification' in attraction));
     check('attraction geo', attraction.geo && attraction.geo.latitude === 41.6933186 && attraction.geo.longitude === 44.8015038);
     check('attraction hasMap', attraction.hasMap === 'https://maps.app.goo.gl/rqxiNyCApkLgwuFy7');
@@ -92,14 +92,15 @@ check('external links have rel=noopener', !/<a [^>]*target="_blank"(?![^>]*rel="
 // --- 5. Images ---
 const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
 check('all images have non-empty alt', imgs.length > 0 && imgs.every((tag) => /alt="[^"]+"/.test(tag)), `${imgs.length} images`);
-check('hero image is local', /<img src="\/images\/square-context-concept\.svg"/.test(html));
+check('hero image is local photo', /<img src="\/images\/freedom-square-tbilisi-hero\.jpg"/.test(html));
 
 // --- 6. PWA / GA4 / policy ---
 check('manifest linked', /<link rel="manifest" href="\/site\.webmanifest"/.test(html));
-check('service worker registered', controllerLinked && /serviceWorker[\s\S]*register\('\/sw\.js'\)/.test(analytics));
-check('GA4 id present', controllerLinked && /G-HXM22WWPKP/.test(analytics));
-check('GA4 gated behind consent', controllerLinked && /freedomsquaretbilisi-consent/.test(analytics));
-check('concept disclosure visible', /ორიგინალური ილუსტრაცია/.test(html));
+check('service worker registered', controllerLinked && /serviceWorker[\s\S]*register\('\/sw\.js'\)/.test(site));
+check('no Google Analytics loader', !/googletagmanager\.com/.test(html) && !/googletagmanager\.com/.test(site));
+check('no GA4 measurement id', !/G-HXM22WWPKP/.test(html) && !/G-HXM22WWPKP/.test(site));
+check('no consent panel', !/id="cookie-settings"/.test(html));
+check('photo credit visible', /Wikimedia Commons/.test(html));
 check('sources section present', /id="sources"/.test(html));
 check('last updated present', /id="sources"[\s\S]*2026/.test(html));
 

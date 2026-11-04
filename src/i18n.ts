@@ -41,7 +41,6 @@ export const WEBSITE_NAME: Record<Locale, string> = {
 };
 
 export interface UI {
-  consentMessages: Record<string,string>;
   metaTitle: string;
   metaDescription: string;
   ogTitle: string;
@@ -127,9 +126,6 @@ export interface UI {
   footerNapPc: string;
   footerPhotoPolicy: string;
   footerLinks: { about: string; faq: string; sources: string; maps: string; govTravel: string; city: string; museum: string };
-  cookiePanelText: string;
-  cookieAccept: string;
-  cookieDecline: string;
   disclaimer: string;
 
   breadcrumb: { home: string; city: string; country: string };
@@ -141,9 +137,9 @@ export const ui: Record<Locale, UI> = {
     "metaDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. უფასო, ღია 24 საათი; მეტრო „თავისუფლების მოედანი“ (ხაზი 1) პირდაპირ მოედანზეა. დამოუკიდებელი გზამკვლევი.",
     "ogTitle": "თავისუფლების მოედანი (Freedom Square) — თბილისი: რუკა, ისტორია და ვიზიტის გზამკვლევი",
     "ogDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. უფასო, ღია 24 საათი; მეტრო „თავისუფლების მოედანი“ (ხაზი 1) პირდაპირ მოედანზეა. დამოუკიდებელი გზამკვლევი.",
-    "ogImageAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
-    "heroImgAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
-    "nightImgAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
+    "ogImageAlt": "თავისუფლების მოედანი (Freedom Square) თბილისში, საქართველო",
+    "heroImgAlt": "თავისუფლების მოედანი (Freedom Square) — მთავარი ხედი თბილისში, საქართველო",
+    "nightImgAlt": "თავისუფლების მოედანი (Freedom Square) ღამით — წმინდა გიორგის მონუმენტი, თბილისი",
     "nav": {
       "about": "მიმოხილვა",
       "story": "ისტორია",
@@ -166,9 +162,9 @@ export const ui: Record<Locale, UI> = {
     "heroHoursSpan": "26.10.2026 · მესამე მხარე",
     "heroPcStrong": "MRV2+8J",
     "heroPcSpan": "თბილისი, საქართველო",
-    "photoCreditLabel": "ილუსტრაცია",
-    "photoCreditAuthor": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
-    "photoCreditAuthorNight": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
+    "photoCreditLabel": "ფოტო",
+    "photoCreditAuthor": "anjči / Wikimedia Commons · CC BY 2.0",
+    "photoCreditAuthorNight": "CivArmy / Wikimedia Commons · CC BY 4.0",
     "aboutKicker": "მიმოხილვა",
     "aboutTitle": "თავისუფლების მოედანი (Freedom Square) — მოკლე მიმოხილვა.",
     "aboutIntro": "თავისუფლების მოედანი, ცნობილი როგორც Freedom Square ან Liberty Square, თბილისის ცენტრალური ღირსშესანიშნაობაა. სახელების ცვლილებები და წმინდა გიორგის მონუმენტი მას ქალაქის ისტორიის სხვადასხვა პერიოდთან აკავშირებს.",
@@ -216,9 +212,9 @@ export const ui: Record<Locale, UI> = {
       }
     ],
     "photoBreakEyebrow": "დღიდან ღამემდე",
-    "photoBreakTitle": "ქალაქის მოედანი ორიენტირად.",
-    "photoBreakText": "ორიგინალური კონცეპტუალური გრაფიკა ქალაქის სივრცესა და საღამოს ფერებს მიანიშნებს. ეს არ არის მონუმენტის, მიმდინარე განათების, მოძრაობის ან ზუსტი მარშრუტის დოკუმენტური გამოსახულება.",
-    "photoBreakBtn": "წყაროები",
+    "photoBreakTitle": "ოქროსფერი სვეტი ქალაქის ცვალებად ფონზე.",
+    "photoBreakText": "დილით მოედანი უფრო მშვიდია და არქიტექტურის გადაღება მარტივდება. მზის ჩასვლის შემდეგ განათებული სვეტი, ტრანსპორტის მოძრაობა და ძველი ქალაქისკენ მიმავალი ქუჩები უფრო დრამატულ ქალაქურ ატმოსფეროს ქმნის.",
+    "photoBreakBtn": "ფოტოს წყარო",
     "visitKicker": "ვიზიტის პრაქტიკული ნაწილი",
     "visitTitle": "მდებარეობა და ვიზიტი Freedom Square-ზე — მარტივი გაჩერება, რომელსაც ქალაქის მარშრუტში ჩასმა ყველაზე კარგად მუშაობს.",
     "visitLead": "ორიენტირებისთვის მისამართი და რუკის წერტილი გამოიყენეთ, შემდეგ კი ნებადართული გადასასვლელები და სანახავი ადგილები შეარჩიეთ. ცენტრალურ მონუმენტთან ღია საფეხმავლო მისვლა ავტომატურად არ ივარაუდოთ.",
@@ -328,7 +324,7 @@ export const ui: Record<Locale, UI> = {
       "ოფიციალური ინფორმაცია ძველი თბილისისა და მდინარის ნაპირების შესახებ."
     ],
     "sourcesMetaUpdated": "ბოლო განახლება:",
-    "sourcesMetaPhoto": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
+    "sourcesMetaPhoto": "ფოტოების წყარო: Wikimedia Commons (anjči · CC BY 2.0, CivArmy · CC BY 4.0). ფოტოების უფლებები ეკუთვნის მათ ორიგინალ ავტორებს.",
     "faqKicker": "FAQ",
     "faqTitle": "ხშირად დასმული კითხვები.",
     "faq": [
@@ -346,7 +342,7 @@ export const ui: Record<Locale, UI> = {
       ],
       [
         "რომელია საუკეთესო დრო ფოტოების გადასაღებად?",
-        "დღესა და საღამოს პირობები განსხვავდება. გვერდის კონცეპტუალური გრაფიკა მიმდინარე განათებას ან ხალხის რაოდენობას არ ადასტურებს; ადგილზე ნებადართული ხედვის წერტილი შეარჩიეთ."
+        "დღესა და საღამოს პირობები განსხვავდება. გვერდის ფოტოები მიმდინარე განათებას ან ხალხის რაოდენობას არ ადასტურებს; ადგილზე ნებადართული ხედვის წერტილი შეარჩიეთ."
       ],
       [
         "როგორ მივიდე საზოგადოებრივი ტრანსპორტით?",
@@ -369,7 +365,7 @@ export const ui: Record<Locale, UI> = {
     "footerNapName": "თავისუფლების მოედანი (Freedom Square)",
     "footerNapAddress": "2 Freedom Square, თბილისი, საქართველო",
     "footerNapPc": "Plus Code: MRV2+8J",
-    "footerPhotoPolicy": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
+    "footerPhotoPolicy": "საიტზე წარმოდგენილი ყველა ფოტოს ქონებრივი და საავტორო უფლებები ეკუთვნის მათ ორიგინალ ავტორებს. All images displayed on this website remain the property of their original photographers.",
     "footerLinks": {
       "about": "მიმოხილვა",
       "faq": "FAQ",
@@ -379,26 +375,11 @@ export const ui: Record<Locale, UI> = {
       "city": "თბილისის მერია",
       "museum": "ეროვნული მუზეუმი"
     },
-    "cookiePanelText": "Google Analytics მხოლოდ შენახული თანხმობით იტვირთება; აქვე შეგიძლიათ უარი თქვათ ან თანხმობა გაიტანოთ. ეს არჩევანი მხოლოდ GA-ს აკონტროლებს. გვერდზე Google Maps არის ჩაშენებული; ჰოსტინგმა შეიძლება ცალკე Cloudflare-ის ანალიტიკა დაამატოს. სკრიპტის არსებობა წარმატებულ გაგზავნას არ ადასტურებს.",
-    "cookieAccept": "თანხმობა",
-    "cookieDecline": "უარი",
     "disclaimer": "დამოუკიდებელი, არაკომერციული საგანმანათლებლო ტურისტული გზამკვლევი. ეს არ არის მოედნის, თბილისის მერიის ან საქართველოს ტურიზმის ეროვნული ადმინისტრაციის ოფიციალური საიტი.",
     "breadcrumb": {
       "home": "მთავარი",
       "city": "თბილისი",
       "country": "საქართველო"
-    },
-    "consentMessages": {
-      "off": "Analytics გამორთულია შენახული თანხმობის დადასტურებამდე.",
-      "granted": "თანხმობა შენახულია. Google Analytics შეიძლება ჩაიტვირთოს; თანხმობის გატანა აქვე შეგიძლიათ.",
-      "denied": "უარი შენახულია. ამ გვერდზე შემდგომი Analytics გამორთულია; ადრე გაგზავნილი მონაცემები უკან არ ბრუნდება.",
-      "removed": "საერთო თანხმობა წაიშალა. აქ Analytics გამორთულია; შემდეგ ვიზიტზე არჩევანი შეიძლება განმეორდეს.",
-      "session": "უარი საერთო საცავში ვერ შეინახა. Analytics გამორთულია აქ და ამ ჩანართის სესიაში; სხვა ჩანართში ან ახალ სესიაში ძველი თანხმობა შეიძლება იმოქმედოს.",
-      "failed": "უარი ვერ შეინახა. ამ გვერდზე Analytics გამორთულია; ხელახლა გახსნისას ან სხვა ჩანართში ძველი თანხმობა შეიძლება იმოქმედოს.",
-      "grantFailed": "თანხმობის შენახვა ვერ დადასტურდა. ამ გვერდზე Analytics გამორთულია; ძველი თანხმობა ხელახლა გახსნისას ან სხვა ჩანართში შეიძლება იმოქმედოს.",
-      "remote": "სხვა ჩანართის არჩევანმა აქ Analytics გამორთო. ჩართვა მხოლოდ ამ გვერდზე შენახული თანხმობით შეიძლება.",
-      "grantFailedCleared": "თანხმობა ვერ შეინახა. საერთო ნებართვის გაუქმება დადასტურდა; აქ Analytics გამორთულია. შემდეგ ვიზიტზე არჩევანი შეიძლება განმეორდეს.",
-      "grantFailedSession": "თანხმობის შენახვა ვერ დადასტურდა. Analytics გამორთულია აქ და ამ ჩანართის სესიაში; ძველი თანხმობა სხვა ჩანართში ან ახალ სესიაში შეიძლება იმოქმედოს."
     }
   },
   "en": {
@@ -406,9 +387,9 @@ export const ui: Record<Locale, UI> = {
     "metaDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Free to visit, open 24 hours; the metro station (Line 1) opens onto the square. Independent visitor guide.",
     "ogTitle": "Freedom Square Tbilisi (Liberty Square) — Map, History & Visitor Guide",
     "ogDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Free to visit, open 24 hours; the metro station (Line 1) opens onto the square. Independent visitor guide.",
-    "ogImageAlt": "Original concept illustration · not a photograph or measured map",
-    "heroImgAlt": "Original concept illustration · not a photograph or measured map",
-    "nightImgAlt": "Original concept illustration · not a photograph or measured map",
+    "ogImageAlt": "Freedom Square (Liberty Square) in Tbilisi, Georgia",
+    "heroImgAlt": "Freedom Square (Liberty Square) — main view in Tbilisi, Georgia",
+    "nightImgAlt": "Freedom Square (Liberty Square) at night — the St. George monument, Tbilisi",
     "nav": {
       "about": "Overview",
       "story": "History",
@@ -431,9 +412,9 @@ export const ui: Record<Locale, UI> = {
     "heroHoursSpan": "26 Oct 2026 · third-party listing",
     "heroPcStrong": "MRV2+8J",
     "heroPcSpan": "Tbilisi, Georgia",
-    "photoCreditLabel": "Illustration",
-    "photoCreditAuthor": "Original concept illustration · not a photograph or measured map",
-    "photoCreditAuthorNight": "Original concept illustration · not a photograph or measured map",
+    "photoCreditLabel": "Photo",
+    "photoCreditAuthor": "anjči / Wikimedia Commons · CC BY 2.0",
+    "photoCreditAuthorNight": "CivArmy / Wikimedia Commons · CC BY 4.0",
     "aboutKicker": "Overview",
     "aboutTitle": "Freedom Square (Liberty Square) — a quick overview.",
     "aboutIntro": "Freedom Square, also called Liberty Square, is a central Tbilisi landmark. Its changing names and the St. George monument connect the square to different periods of the city’s history.",
@@ -481,9 +462,9 @@ export const ui: Record<Locale, UI> = {
       }
     ],
     "photoBreakEyebrow": "From day to night",
-    "photoBreakTitle": "A city square as a point of orientation.",
-    "photoBreakText": "The original concept graphics suggest an urban square and evening colours. They do not document the monument, current lighting, traffic or a measured route.",
-    "photoBreakBtn": "Sources",
+    "photoBreakTitle": "The golden column against the changing city.",
+    "photoBreakText": "In the morning the square is calmer and easier to photograph. After sunset the lit column, moving traffic and the streets leading to the Old Town create a more dramatic urban atmosphere.",
+    "photoBreakBtn": "Photo source",
     "visitKicker": "Practical side of the visit",
     "visitTitle": "Location and visiting Freedom Square — a simple stop that fits best into your city route.",
     "visitLead": "Use the address and map point to orient yourself, then choose permitted crossings and viewing places. The central monument and traffic space should not be assumed to have an open pedestrian approach.",
@@ -593,7 +574,7 @@ export const ui: Record<Locale, UI> = {
       "Official background on Old Tbilisi and the riverbanks."
     ],
     "sourcesMetaUpdated": "Last updated:",
-    "sourcesMetaPhoto": "Original concept illustration · not a photograph or measured map",
+    "sourcesMetaPhoto": "Photo sources: Wikimedia Commons (anjči · CC BY 2.0, CivArmy · CC BY 4.0). All images displayed on this website remain the property of their original photographers.",
     "faqKicker": "FAQ",
     "faqTitle": "Frequently asked questions.",
     "faq": [
@@ -611,7 +592,7 @@ export const ui: Record<Locale, UI> = {
       ],
       [
         "What is the best time for photos?",
-        "Daylight and evening produce different conditions. The concept graphics on this page are not evidence of current lighting or crowd levels; choose a permitted viewpoint on the day."
+        "Daylight and evening produce different conditions. The photos on this page are not evidence of current lighting or crowd levels; choose a permitted viewpoint on the day."
       ],
       [
         "How do I get there by public transport?",
@@ -634,7 +615,7 @@ export const ui: Record<Locale, UI> = {
     "footerNapName": "Freedom Square (Liberty Square)",
     "footerNapAddress": "2 Freedom Square, Tbilisi, Georgia",
     "footerNapPc": "Plus Code: MRV2+8J",
-    "footerPhotoPolicy": "Original concept illustration · not a photograph or measured map",
+    "footerPhotoPolicy": "All photos displayed on this website remain the property of their original photographers.",
     "footerLinks": {
       "about": "Overview",
       "faq": "FAQ",
@@ -644,26 +625,11 @@ export const ui: Record<Locale, UI> = {
       "city": "Tbilisi City Hall",
       "museum": "National Museum"
     },
-    "cookiePanelText": "Google Analytics loads only with a saved grant; you can refuse or withdraw it here. This choice controls GA only. The page embeds Google Maps, and hosting may add separate Cloudflare performance analytics. Script presence does not prove successful delivery.",
-    "cookieAccept": "Accept",
-    "cookieDecline": "Decline",
     "disclaimer": "Independent, nonprofit educational visitor guide. This is not the official website of the square, Tbilisi City Hall or the Georgian National Tourism Administration.",
     "breadcrumb": {
       "home": "Home",
       "city": "Tbilisi",
       "country": "Georgia"
-    },
-    "consentMessages": {
-      "off": "Analytics is off until a saved grant is confirmed.",
-      "granted": "Grant saved. Google Analytics may now load. You can withdraw it here.",
-      "denied": "Refusal saved. Further Analytics on this page is off; data already sent cannot be recalled.",
-      "removed": "The shared grant was removed. Analytics here is off; a later visit may ask again.",
-      "session": "Refusal was not saved in shared storage. Analytics is off here and in this tab session; an old grant may apply in another tab or new session.",
-      "failed": "The refusal could not be saved. Analytics is off on this page; an old grant may apply after reopening or in another tab.",
-      "grantFailed": "A saved grant was not confirmed. Analytics is off on this page; an old grant may apply after reopening or in another tab.",
-      "remote": "A choice in another tab turned Analytics off here. Re-enable only with an explicit saved grant on this page.",
-      "grantFailedCleared": "The grant was not saved. Removal of the shared permission was confirmed; Analytics here is off and a later visit may ask again.",
-      "grantFailedSession": "A saved grant was not confirmed. Analytics is off here and in this tab session; an old grant may apply in another tab or new session."
     }
   },
   "ru": {
@@ -671,9 +637,9 @@ export const ui: Record<Locale, UI> = {
     "metaDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Бесплатно, открыто круглосуточно; станция метро (линия 1) выходит прямо на площадь. Независимый путеводитель.",
     "ogTitle": "Площадь Свободы в Тбилиси (Liberty Square) — карта, история и путеводитель",
     "ogDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Бесплатно, открыто круглосуточно; станция метро (линия 1) выходит прямо на площадь. Независимый путеводитель.",
-    "ogImageAlt": "Оригинальная схема · не фотография и не точная карта",
-    "heroImgAlt": "Оригинальная схема · не фотография и не точная карта",
-    "nightImgAlt": "Оригинальная схема · не фотография и не точная карта",
+    "ogImageAlt": "Площадь Свободы (Freedom Square) в Тбилиси, Грузия",
+    "heroImgAlt": "Площадь Свободы (Freedom Square) — общий вид в Тбилиси, Грузия",
+    "nightImgAlt": "Площадь Свободы (Freedom Square) ночью — памятник Святого Георгия, Тбилиси",
     "nav": {
       "about": "Обзор",
       "story": "История",
@@ -696,9 +662,9 @@ export const ui: Record<Locale, UI> = {
     "heroHoursSpan": "26.10.2026 · третья сторона",
     "heroPcStrong": "MRV2+8J",
     "heroPcSpan": "Тбилиси, Грузия",
-    "photoCreditLabel": "Иллюстрация",
-    "photoCreditAuthor": "Оригинальная схема · не фотография и не точная карта",
-    "photoCreditAuthorNight": "Оригинальная схема · не фотография и не точная карта",
+    "photoCreditLabel": "Фото",
+    "photoCreditAuthor": "anjči / Wikimedia Commons · CC BY 2.0",
+    "photoCreditAuthorNight": "CivArmy / Wikimedia Commons · CC BY 4.0",
     "aboutKicker": "Обзор",
     "aboutTitle": "Площадь Свободы (Liberty Square) — краткий обзор.",
     "aboutIntro": "Площадь Свободы, также известная как Freedom Square и Liberty Square, — центральная достопримечательность Тбилиси. Смена названий и монумент Святого Георгия связывают её с разными периодами истории города.",
@@ -746,9 +712,9 @@ export const ui: Record<Locale, UI> = {
       }
     ],
     "photoBreakEyebrow": "От дня к ночи",
-    "photoBreakTitle": "Городская площадь как ориентир.",
-    "photoBreakText": "Оригинальная концептуальная графика передаёт городское пространство и вечерние цвета. Она не документирует памятник, текущее освещение, движение или точный маршрут.",
-    "photoBreakBtn": "Источники",
+    "photoBreakTitle": "Золотая колонна на фоне меняющегося города.",
+    "photoBreakText": "Утром площадь спокойнее, и архитектуру легче сфотографировать. После заката подсвеченная колонна, движение транспорта и улицы, ведущие в Старый город, создают более драматичную городскую атмосферу.",
+    "photoBreakBtn": "Источник фото",
     "visitKicker": "Практическая сторона визита",
     "visitTitle": "Расположение и посещение площади Свободы — простая остановка, которая лучше всего вписывается в маршрут по городу.",
     "visitLead": "Для ориентации используйте адрес и точку на карте, затем выберите разрешённые переходы и места обзора. Не предполагайте открытый пешеходный подход к центральному монументу через транспортное пространство.",
@@ -858,7 +824,7 @@ export const ui: Record<Locale, UI> = {
       "Официальный контекст Старого Тбилиси и речных берегов."
     ],
     "sourcesMetaUpdated": "Последнее обновление:",
-    "sourcesMetaPhoto": "Оригинальная схема · не фотография и не точная карта",
+    "sourcesMetaPhoto": "Источники фото: Wikimedia Commons (anjči · CC BY 2.0, CivArmy · CC BY 4.0). Все фотографии на сайте остаются собственностью их авторов.",
     "faqKicker": "FAQ",
     "faqTitle": "Часто задаваемые вопросы.",
     "faq": [
@@ -876,7 +842,7 @@ export const ui: Record<Locale, UI> = {
       ],
       [
         "Когда лучше фотографировать?",
-        "Днём и вечером условия различаются. Концептуальная графика не подтверждает текущую подсветку или число посетителей; выберите разрешённую точку обзора на месте."
+        "Днём и вечером условия различаются. Фотографии на странице не подтверждают текущую подсветку или число посетителей; выберите разрешённую точку обзора на месте."
       ],
       [
         "Как добраться на общественном транспорте?",
@@ -899,7 +865,7 @@ export const ui: Record<Locale, UI> = {
     "footerNapName": "Площадь Свободы (Liberty Square)",
     "footerNapAddress": "2 Freedom Square, Тбилиси, Грузия",
     "footerNapPc": "Plus Code: MRV2+8J",
-    "footerPhotoPolicy": "Оригинальная схема · не фотография и не точная карта",
+    "footerPhotoPolicy": "Все фотографии на сайте остаются собственностью их авторов.",
     "footerLinks": {
       "about": "Обзор",
       "faq": "FAQ",
@@ -909,26 +875,11 @@ export const ui: Record<Locale, UI> = {
       "city": "Мэрия Тбилиси",
       "museum": "Национальный музей"
     },
-    "cookiePanelText": "Google Analytics загружается только при сохранённом согласии; здесь можно отказаться или отозвать его. Выбор управляет только GA. Встроена Google Maps, а хостинг может добавить отдельную аналитику Cloudflare. Наличие скрипта не доказывает успешную передачу.",
-    "cookieAccept": "Принять",
-    "cookieDecline": "Отклонить",
     "disclaimer": "Независимый некоммерческий образовательный путеводитель. Это не официальный сайт площади, мэрии Тбилиси или Национальной туристической администрации Грузии.",
     "breadcrumb": {
       "home": "Главная",
       "city": "Тбилиси",
       "country": "Грузия"
-    },
-    "consentMessages": {
-      "off": "Analytics выключена до подтверждения сохранённого согласия.",
-      "granted": "Согласие сохранено. Google Analytics может загрузиться; отозвать согласие можно здесь.",
-      "denied": "Отказ сохранён. Дальнейшая Analytics на странице выключена; ранее отправленные данные не отзываются.",
-      "removed": "Общее согласие удалено. Analytics здесь выключена; при следующем визите выбор может повториться.",
-      "session": "Отказ не сохранён в общем хранилище. Analytics выключена здесь и в сессии вкладки; старое согласие может действовать в другой вкладке или новой сессии.",
-      "failed": "Отказ не удалось сохранить. Analytics на странице выключена; старое согласие может действовать после открытия заново или в другой вкладке.",
-      "grantFailed": "Сохранённое согласие не подтверждено. Analytics на странице выключена; старое согласие может действовать после открытия заново или в другой вкладке.",
-      "remote": "Выбор в другой вкладке выключил Analytics здесь. Включить её можно только явным сохранённым согласием на этой странице.",
-      "grantFailedCleared": "Согласие не сохранено. Отмена общего разрешения подтверждена; Analytics здесь выключена, при следующем визите выбор может повториться.",
-      "grantFailedSession": "Сохранённое согласие не подтверждено. Analytics выключена здесь и в сессии вкладки; старое согласие может действовать в другой вкладке или новой сессии."
     }
   }
 };

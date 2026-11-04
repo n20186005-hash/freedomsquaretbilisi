@@ -37,7 +37,7 @@ const canonical = `${SITE_URL}${path}`;
 const htmlLang = HTML_LANG[locale];
 const ogLocale = OG_LOCALE[locale];
 
-const ogImagePath = '/images/square-context-concept-1200x630.png';
+const ogImagePath = '/images/freedom-square-tbilisi-hero.jpg';
 const ogImage = `${SITE_URL}${ogImagePath}`;
 
 const hubHref = `${homePath}#guides`;
@@ -139,8 +139,8 @@ const faqSchema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={t.ogImageAlt} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="848" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -152,7 +152,7 @@ const faqSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
-    <script is:inline defer src="/analytics.js"></script>
+    <script is:inline defer src="/site.js"></script>
   </head>
   <body>
     <div class="site-shell" id="top">
@@ -287,13 +287,6 @@ const faqSchema = {
               <a href={mapUrl} target="_blank" rel="noopener noreferrer">{t.footerLinks.maps}</a>
               <a href={GOVT_TOURISM_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.govTravel}</a>
               <a href={GOVT_CITY_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.city}</a>
-            </div>
-          </div>
-          <div class="cookie-panel" id="cookie-settings" aria-live="polite" data-consent-messages={JSON.stringify(t.consentMessages)}>
-            <p>{t.cookiePanelText}</p><p id="consent-status" role="status">{t.consentMessages.off}</p><p><a href="https://policies.google.com/privacy">Google</a> · <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">Cloudflare Web Analytics</a></p>
-            <div class="consent-actions">
-              <button type="button" data-consent="granted">{t.cookieAccept}</button>
-              <button type="button" data-consent="denied">{t.cookieDecline}</button>
             </div>
           </div>
           <div class="disclaimer">{g.independentNote} · {DOMAIN}</div>

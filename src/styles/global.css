@@ -220,15 +220,6 @@ details p { margin:0; padding:0 40px 24px 0; color:var(--ink-soft); }
 .footer-nap strong { color:var(--gold-light); }
 .photo-policy { margin-top:14px !important; color:rgba(255,255,255,.5) !important; font-size:.74rem !important; }
 
-.cookie-panel { margin-top:42px; padding:20px 24px; border:1px solid rgba(255,255,255,.14); border-radius:20px; display:grid; gap:14px; }
-.cookie-panel p { margin:0; max-width:820px; color:rgba(255,255,255,.6); font-size:.78rem; }
-.cookie-panel[data-state="granted"] { border-color:rgba(225,194,124,.5); }
-.consent-actions { display:flex; gap:10px; flex-wrap:wrap; }
-.consent-actions button { min-height:40px; padding:0 20px; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:transparent; color:white; font:inherit; font-size:.8rem; cursor:pointer; transition:.2s ease; }
-.consent-actions button:hover { border-color:white; background:rgba(255,255,255,.08); }
-.cookie-panel[data-state="granted"] [data-consent="granted"],
-.cookie-panel[data-state="denied"] [data-consent="denied"] { background:var(--gold-light); border-color:var(--gold-light); color:var(--ink); }
-
 @media (max-width: 900px) {
   .source-list { grid-template-columns:1fr; }
 }
