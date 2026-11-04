@@ -45,7 +45,7 @@ export const ATTRACTION = {
   mapsEmbedSrc:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5298.9932149490005!2d44.80150381312099!3d41.693992271142584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d57d314f4a7%3A0x692f47f1da1dd66a!2z56ys5q-U5Yip5pav6Ieq55Sx5bm_5Zy6!5e1!3m2!1ska!2sge!4v1789027312134!5m2!1ska!2sge',
   rating: 4.7,
-  reviewCount: 17715,
+  reviewCount: 17766,
   mapsChecked: '2026-10-26',
 } as const;
 

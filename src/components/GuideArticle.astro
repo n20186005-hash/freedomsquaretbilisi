@@ -1,0 +1,304 @@
+---
+import Logo from './Logo.astro';
+import '../styles/global.css';
+import {
+  SITE_URL,
+  DOMAIN,
+  LAST_UPDATED,
+  ATTRACTION,
+  GOVT_TOURISM_URL,
+  GOVT_CITY_URL,
+} from '../config';
+import {
+  ui,
+  LOCALES,
+  LOCALE_PATHS,
+  OG_LOCALE,
+  HTML_LANG,
+  WEBSITE_NAME,
+  type Locale,
+} from '../i18n';
+import { guideUi } from '../content/guideUi';
+import { GUIDES_BY_SLUG, guidePath } from '../content/guides';
+import type { PageDef } from '../content/types';
+
+interface Props {
+  locale: Locale;
+  page: PageDef;
+}
+const { locale, page } = Astro.props;
+const t = ui[locale];
+const g = guideUi[locale];
+const c = page.copy[locale];
+
+const homePath = LOCALE_PATHS[locale];
+const path = guidePath(locale, page.slug);
+const canonical = `${SITE_URL}${path}`;
+const htmlLang = HTML_LANG[locale];
+const ogLocale = OG_LOCALE[locale];
+
+const ogImagePath = '/images/square-context-concept-1200x630.png';
+const ogImage = `${SITE_URL}${ogImagePath}`;
+
+const hubHref = `${homePath}#guides`;
+const mapUrl = ATTRACTION.mapsShareUrl;
+
+const related = page.related
+  .map((slug) => GUIDES_BY_SLUG.get(slug))
+  .filter((item): item is PageDef => Boolean(item));
+
+const clusterLabel = g.clusterNames[page.cluster];
+
+const breadcrumbItems = [
+  { name: t.breadcrumb.home, url: `${SITE_URL}${homePath}` },
+  { name: g.guides, url: `${SITE_URL}${hubHref}` },
+  { name: c.h1, url: canonical },
+];
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: t.footerNapName,
+      url: `${SITE_URL}${homePath}`,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}${homePath}`,
+      name: WEBSITE_NAME[locale],
+      inLanguage: htmlLang,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: c.title,
+      description: c.description,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#attraction` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+      datePublished: LAST_UPDATED,
+      dateModified: LAST_UPDATED,
+      inLanguage: htmlLang,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: breadcrumbItems.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: item.url,
+      })),
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: c.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.title}</title>
+    <meta name="description" content={c.description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#111b27" />
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={l} href={`${SITE_URL}${guidePath(l, page.slug)}`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/en/${page.slug}/`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={WEBSITE_NAME[locale]} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.title} />
+    <meta name="twitter:description" content={c.description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.ogImageAlt} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+    <script is:inline defer src="/analytics.js"></script>
+  </head>
+  <body>
+    <div class="site-shell" id="top">
+      <header class="header">
+        <div class="container header-row">
+          <Logo href={homePath} locale={locale} />
+          <div class="header-right">
+            <nav class="nav" aria-label="main">
+              <a href={homePath}>{g.backToMain}</a>
+              <a href={hubHref}>{g.guides}</a>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">{g.openInMaps}</a>
+            </nav>
+            <nav class="lang-switch" aria-label="language">
+              {LOCALES.map((l) => (
+                <a href={guidePath(l, page.slug)} class:list={[{ active: l === locale }]} hreflang={l}>{l === 'ka' ? 'KA' : l === 'en' ? 'EN' : 'RU'}</a>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <section class="guide-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="breadcrumb">
+            <a href={homePath}>{t.breadcrumb.home}</a>
+            <span aria-hidden="true">›</span>
+            <a href={hubHref}>{g.guides}</a>
+            <span aria-hidden="true">›</span>
+            <span class="current">{c.h1}</span>
+          </nav>
+          <span class="eyebrow">{c.kicker}</span>
+          <h1>{c.h1}</h1>
+          <p class="guide-lede">{c.lede}</p>
+          <span class="guide-cluster">{clusterLabel}</span>
+        </div>
+      </section>
+
+      <main>
+        <section class="section">
+          <div class="container guide-layout">
+            <article class="article-body">
+              {c.sections.map((section, index) => (
+                <section id={`s${index + 1}`} aria-labelledby={`h${index + 1}`}>
+                  <h2 id={`h${index + 1}`}>{section.h}</h2>
+                  {section.p.map((paragraph) => <p set:html={paragraph} />)}
+                  {section.ul && (
+                    <ul>
+                      {section.ul.map((item) => <li set:html={item} />)}
+                    </ul>
+                  )}
+                </section>
+              ))}
+            </article>
+
+            <aside class="guide-aside">
+              <div class="aside-card">
+                <h2>{g.onThisPage}</h2>
+                <ul class="toc">
+                  {c.sections.map((section, index) => (
+                    <li><a href={`#s${index + 1}`}>{section.h}</a></li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="aside-card">
+                <h2>{g.keyFacts}</h2>
+                <div class="fact-table">
+                  <div class="fact-row"><span>{t.factLabels.address}</span><b>{ATTRACTION.streetAddress}, {ATTRACTION.cityEn}</b></div>
+                  <div class="fact-row"><span>{t.factLabels.plusCode}</span><b>{ATTRACTION.plusCode}</b></div>
+                  <div class="fact-row"><span>{t.factLabels.coords}</span><b>{ATTRACTION.latitude}, {ATTRACTION.longitude}</b></div>
+                  <div class="fact-row"><span>{t.factLabels.rating}</span><b>{ATTRACTION.rating} / 5 · {ATTRACTION.reviewCount} {t.googleReviews}</b></div>
+                </div>
+                <p class="guide-footnote">{g.verifiedNote}</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" id="faq">
+          <div class="container faq-grid">
+            <div>
+              <span class="eyebrow section-kicker">{g.faqKicker}</span>
+              <h2 class="section-title">{g.faqTitle}</h2>
+            </div>
+            <div class="faq-list">
+              {c.faq.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {related.length > 0 && (
+          <section class="section" id="related">
+            <div class="container">
+              <span class="eyebrow section-kicker">{g.relatedTitle}</span>
+              <h2 class="section-title">{g.relatedTitle}</h2>
+              <p class="section-lead">{g.relatedLead}</p>
+              <ul class="related-list">
+                {related.map((item) => (
+                  <li>
+                    <a href={guidePath(locale, item.slug)}>{item.copy[locale].h1}</a>
+                    <p>{item.copy[locale].description}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <Logo compact href={homePath} locale={locale} />
+              <p>{t.footerText}</p>
+              <div class="footer-nap">
+                <strong>{t.footerNapName}</strong>
+                <span>{t.footerNapAddress}</span>
+                <span>{t.footerNapPc}</span>
+              </div>
+              <p class="photo-policy">{t.footerPhotoPolicy}</p>
+            </div>
+            <div class="footer-links">
+              <a href={`${homePath}#about`}>{t.footerLinks.about}</a>
+              <a href={`${homePath}#faq`}>{t.footerLinks.faq}</a>
+              <a href={`${homePath}#sources`}>{t.footerLinks.sources}</a>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">{t.footerLinks.maps}</a>
+              <a href={GOVT_TOURISM_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.govTravel}</a>
+              <a href={GOVT_CITY_URL} target="_blank" rel="noopener noreferrer">{t.footerLinks.city}</a>
+            </div>
+          </div>
+          <div class="cookie-panel" id="cookie-settings" aria-live="polite" data-consent-messages={JSON.stringify(t.consentMessages)}>
+            <p>{t.cookiePanelText}</p><p id="consent-status" role="status">{t.consentMessages.off}</p><p><a href="https://policies.google.com/privacy">Google</a> · <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">Cloudflare Web Analytics</a></p>
+            <div class="consent-actions">
+              <button type="button" data-consent="granted">{t.cookieAccept}</button>
+              <button type="button" data-consent="denied">{t.cookieDecline}</button>
+            </div>
+          </div>
+          <div class="disclaimer">{g.independentNote} · {DOMAIN}</div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

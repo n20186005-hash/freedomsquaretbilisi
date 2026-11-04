@@ -1,0 +1,12 @@
+---
+import GuideArticle from '../components/GuideArticle.astro';
+import { GUIDES } from '../content/guides';
+import type { PageDef } from '../content/types';
+
+export function getStaticPaths() {
+  return GUIDES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: PageDef };
+---
+<GuideArticle locale="ka" page={page} />

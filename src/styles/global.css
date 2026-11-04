@@ -243,3 +243,60 @@ details p { margin:0; padding:0 40px 24px 0; color:var(--ink-soft); }
 .place { grid-template-columns: minmax(0,1fr) auto; }
 .place span { white-space: normal; }
 .photo-credit { max-width: calc(100% - 40px); overflow-wrap: anywhere; }
+
+/* --- გზამკვლევის გვერდები (guide article pages) --- */
+.guide-hero {
+  position: relative;
+  padding: 148px 0 66px;
+  color: white;
+  background:
+    radial-gradient(circle at 80% 8%, rgba(197, 154, 71, .24), transparent 42%),
+    radial-gradient(circle at 12% 120%, rgba(197, 154, 71, .14), transparent 46%),
+    var(--ink);
+}
+.guide-hero .breadcrumb { color: rgba(255, 255, 255, .6); }
+.guide-hero .breadcrumb a { color: var(--gold-light); text-decoration: none; }
+.guide-hero .breadcrumb a:hover { text-decoration: underline; }
+.guide-hero .breadcrumb .current { color: #fff; font-weight: 700; }
+.guide-hero .eyebrow { color: var(--gold-light); }
+.guide-hero h1 { margin: 16px 0 18px; max-width: 920px; font-size: clamp(2.1rem, 5.2vw, 4.4rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 760; }
+.guide-lede { max-width: 780px; margin: 0; color: rgba(255, 255, 255, .8); font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+.guide-cluster { display: inline-flex; margin-top: 28px; padding: 7px 15px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-light); }
+
+.guide-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }
+.guide-aside { position: sticky; top: 30px; display: grid; gap: 24px; }
+.aside-card { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: var(--stone); }
+.aside-card h2 { margin: 0 0 14px; font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: #80611e; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.toc a { text-decoration: none; color: #8a6724; font-size: .92rem; }
+.toc a:hover { text-decoration: underline; }
+
+.article-body h2 { margin: 0 0 14px; font-size: clamp(1.5rem, 2.7vw, 2.15rem); line-height: 1.15; letter-spacing: -.02em; }
+.article-body section + section { margin-top: 52px; padding-top: 52px; border-top: 1px solid var(--line); }
+.article-body p { color: var(--ink-soft); }
+.article-body ul { padding-left: 20px; color: var(--ink-soft); }
+.article-body li { margin: 6px 0; }
+.article-body .section-lead { margin-bottom: 26px; }
+
+.related-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.related-list a { text-decoration: none; font-weight: 650; text-underline-offset: 3px; }
+.related-list a:hover { text-decoration: underline; color: #8a6724; }
+.related-list p { margin: 4px 0 0; font-size: .86rem; color: var(--ink-soft); }
+
+.guide-footnote { margin-top: 26px; display: grid; gap: 8px; font-size: .82rem; color: var(--ink-soft); }
+.guide-footnote a { color: #8a6724; }
+
+/* --- გზამკვლევების ჰაბი საწყის გვერდზე (guides hub on the home page) --- */
+.guides-hub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; margin-top: 48px; }
+.guides-hub-group { min-width: 0; }
+.guides-hub-group h3 { margin: 0 0 14px; font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: #80611e; }
+.guides-hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.guides-hub-list a { display: block; padding: 10px 0; text-decoration: none; color: var(--ink); font-weight: 620; border-bottom: 1px solid var(--line); }
+.guides-hub-list a:hover { color: #8a6724; }
+
+@media (max-width: 900px) {
+  .guide-layout { grid-template-columns: 1fr; gap: 40px; }
+  .guide-aside { position: static; }
+  .guide-hero { padding: 120px 0 54px; }
+  .guides-hub { grid-template-columns: 1fr; gap: 30px; }
+}

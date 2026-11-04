@@ -18,20 +18,29 @@ import {
   LOCALE_PATHS,
   OG_LOCALE,
   HTML_LANG,
+  WEBSITE_NAME,
   landmarkName,
   landmarkDistance,
   type Locale,
 } from '../i18n';
+import { guideUi } from '../content/guideUi';
+import { CLUSTERS, guidesByCluster, guidePath } from '../content/guides';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = ui[locale];
+const g = guideUi[locale];
+
+/** ლოკალიზებული ობიექტის სახელი (breadcrumb, რუკის ჩარჩო, სქემა). */
+const localizedName =
+  locale === 'en' ? ATTRACTION.nameEn : locale === 'ru' ? ATTRACTION.nameRu : ATTRACTION.name;
 
 const heroImage = '/images/square-context-concept.svg';
 const nightImage = '/images/city-evening-concept.svg';
-const ogImage = `${SITE_URL}${heroImage}`;
+const ogImagePath = '/images/square-context-concept-1200x630.png';
+const ogImage = `${SITE_URL}${ogImagePath}`;
 
 const path = LOCALE_PATHS[locale];
 const canonical = `${SITE_URL}${path}`;
@@ -55,11 +64,6 @@ const ORG_NAME: Record<Locale, string> = {
   en: 'Freedom Square — Independent Visitor Guide',
   ru: 'Площадь Свободы — Независимый путеводитель',
 };
-const WEBSITE_NAME: Record<Locale, string> = {
-  ka: 'თავისუფლების მოედანი (Freedom Square) — თბილისი',
-  en: 'Freedom Square (Liberty Square) — Tbilisi',
-  ru: 'Площадь Свободы (Liberty Square) — Тбилиси',
-};
 
 const COORD_LABELS: Record<Locale, [string, string]> = {
   ka: ['განედი', 'გრძედი'],
@@ -71,13 +75,13 @@ const breadcrumbItems = [
   { name: t.breadcrumb.home, url: `${SITE_URL}${path}` },
   { name: t.breadcrumb.city, url: `${SITE_URL}${path}#about` },
   { name: t.breadcrumb.country, url: `${SITE_URL}${path}#about` },
-  { name: `${ATTRACTION.name} (${ATTRACTION.nameEn})`, url: canonical },
+  { name: localizedName, url: canonical },
 ];
 
 const attractionSchema = {
   '@type': 'TouristAttraction',
   '@id': `${SITE_URL}/#attraction`,
-  name: locale === 'en' ? ATTRACTION.nameEn : locale === 'ru' ? ATTRACTION.nameRu : ATTRACTION.name,
+  name: localizedName,
   alternateName: ATTRACTION.alternateNames,
   description: t.metaDescription,
   url: canonical,
@@ -169,7 +173,7 @@ const faqSchema = {
     {LOCALES.map((l) => (
       <link rel="alternate" hreflang={l} href={`${SITE_URL}${LOCALE_PATHS[l]}`} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/en/`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
@@ -185,8 +189,8 @@ const faqSchema = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:image:width" content="1600" />
-    <meta property="og:image:height" content="1000" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -205,7 +209,7 @@ const faqSchema = {
     <div class="site-shell" id="top">
       <header class="header">
         <div class="container header-row">
-          <Logo />
+          <Logo locale={locale} />
           <div class="header-right">
             <nav class="nav" aria-label="main">
               <a href="#about">{t.nav.about}</a>
@@ -213,6 +217,7 @@ const faqSchema = {
               <a href="#visit">{t.nav.visit}</a>
               <a href="#transport">{t.nav.transport}</a>
               <a href="#nearby">{t.nav.nearby}</a>
+              <a href="#guides">{g.guides}</a>
               <a href="#map">{t.nav.map}</a>
               <a href="#sources">{t.nav.sources}</a>
             </nav>
@@ -262,7 +267,7 @@ const faqSchema = {
               <span aria-hidden="true">›</span>
               <span>{t.breadcrumb.country}</span>
               <span aria-hidden="true">›</span>
-              <span class="current">{ATTRACTION.name} ({ATTRACTION.nameEn})</span>
+              <span class="current">{localizedName}</span>
             </nav>
             <span class="eyebrow section-kicker">{t.aboutKicker}</span>
             <h2 class="section-title">{t.aboutTitle}</h2>
@@ -370,9 +375,29 @@ const faqSchema = {
           </div>
         </section>
 
+        <section class="section guides-hub-section" id="guides">
+          <div class="container">
+            <span class="eyebrow section-kicker">{g.guides}</span>
+            <h2 class="section-title">{g.guidesTitle}</h2>
+            <p class="section-lead">{g.guidesLead}</p>
+            <div class="guides-hub">
+              {CLUSTERS.map((cluster) => (
+                <div class="guides-hub-group">
+                  <h3>{g.clusterNames[cluster]}</h3>
+                  <ul class="guides-hub-list">
+                    {guidesByCluster(cluster).map((page) => (
+                      <li><a href={guidePath(locale, page.slug)}>{page.copy[locale].h1}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section class="map-section" id="map">
           <div class="map-wrap">
-            <iframe src={mapEmbed} title={`${ATTRACTION.name} (${ATTRACTION.nameEn}) — Google Maps`} allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe src={mapEmbed} title={`${localizedName} — Google Maps`} allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <div class="map-card">
               <span class="eyebrow section-kicker">{t.mapKicker}</span>
               <h2>{t.mapTitle}</h2>
@@ -429,7 +454,7 @@ const faqSchema = {
         <div class="container">
           <div class="footer-grid">
             <div>
-              <Logo compact />
+              <Logo compact locale={locale} />
               <p>{t.footerText}</p>
               <div class="footer-nap">
                 <strong>{t.footerNapName}</strong>

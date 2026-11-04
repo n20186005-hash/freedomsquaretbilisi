@@ -33,6 +33,13 @@ export const OG_LOCALE: Record<Locale, string> = {
   ru: 'ru_RU',
 };
 
+/** საიტის სახელი ბრენდირებისთვის (og:site_name, JSON-LD WebSite). */
+export const WEBSITE_NAME: Record<Locale, string> = {
+  ka: 'თავისუფლების მოედანი (Freedom Square) — თბილისი',
+  en: 'Freedom Square (Liberty Square) — Tbilisi',
+  ru: 'Площадь Свободы (Liberty Square) — Тбилиси',
+};
+
 export interface UI {
   consentMessages: Record<string,string>;
   metaTitle: string;
@@ -130,10 +137,10 @@ export interface UI {
 
 export const ui: Record<Locale, UI> = {
   "ka": {
-    "metaTitle": "თავისუფლების მოედანი, თბილისი — Freedom Square",
-    "metaDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. დამოუკიდებელი გზამკვლევი.",
-    "ogTitle": "თავისუფლების მოედანი, თბილისი — Freedom Square",
-    "ogDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. დამოუკიდებელი გზამკვლევი.",
+    "metaTitle": "თავისუფლების მოედანი (Freedom Square) — თბილისი: რუკა, ისტორია და ვიზიტის გზამკვლევი",
+    "metaDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. უფასო, ღია 24 საათი; მეტრო „თავისუფლების მოედანი“ (ხაზი 1) პირდაპირ მოედანზეა. დამოუკიდებელი გზამკვლევი.",
+    "ogTitle": "თავისუფლების მოედანი (Freedom Square) — თბილისი: რუკა, ისტორია და ვიზიტის გზამკვლევი",
+    "ogDescription": "თბილისის თავისუფლების მოედანი: მდებარეობა, ისტორია, Maps-ის დათარიღებული საათები, ტრანსპორტის დაგეგმვა და კულტურული მიმართულებები. უფასო, ღია 24 საათი; მეტრო „თავისუფლების მოედანი“ (ხაზი 1) პირდაპირ მოედანზეა. დამოუკიდებელი გზამკვლევი.",
     "ogImageAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
     "heroImgAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
     "nightImgAlt": "ორიგინალური ილუსტრაცია · არა ფოტო ან ზუსტი რუკა",
@@ -148,7 +155,7 @@ export const ui: Record<Locale, UI> = {
     },
     "heroEyebrow": "თბილისის ისტორიული ცენტრი",
     "heroTitleMain": "თავისუფლების მოედანი",
-    "heroTitleSub": "(Freedom Square · თბილისი)",
+    "heroTitleSub": "(Freedom Square · თბილისი, საქართველო)",
     "heroSub": "ქალაქის წერტილი, სადაც რუსთაველის გამზირი, სოლოლაკი და ძველი თბილისი ერთმანეთს ხვდება — ოქროსფერი წმინდა გიორგის მონუმენტის გარშემო.",
     "heroBtnPlan": "ვიზიტის დაგეგმვა",
     "heroBtnMap": "Google Maps",
@@ -395,10 +402,10 @@ export const ui: Record<Locale, UI> = {
     }
   },
   "en": {
-    "metaTitle": "Freedom Square Tbilisi — Liberty Square, Map & Visiting",
-    "metaDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Independent visitor guide.",
-    "ogTitle": "Freedom Square Tbilisi — Liberty Square, Map & Visiting",
-    "ogDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Independent visitor guide.",
+    "metaTitle": "Freedom Square Tbilisi (Liberty Square) — Map, History & Visitor Guide",
+    "metaDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Free to visit, open 24 hours; the metro station (Line 1) opens onto the square. Independent visitor guide.",
+    "ogTitle": "Freedom Square Tbilisi (Liberty Square) — Map, History & Visitor Guide",
+    "ogDescription": "Find Freedom Square in Tbilisi: verified location, the story of Liberty Square, dated Maps hours, transport planning and nearby cultural visits. Free to visit, open 24 hours; the metro station (Line 1) opens onto the square. Independent visitor guide.",
     "ogImageAlt": "Original concept illustration · not a photograph or measured map",
     "heroImgAlt": "Original concept illustration · not a photograph or measured map",
     "nightImgAlt": "Original concept illustration · not a photograph or measured map",
@@ -413,7 +420,7 @@ export const ui: Record<Locale, UI> = {
     },
     "heroEyebrow": "Historic centre of Tbilisi",
     "heroTitleMain": "Freedom Square",
-    "heroTitleSub": "(Liberty Square · Tbilisi)",
+    "heroTitleSub": "(Liberty Square · Tbilisi, Georgia)",
     "heroSub": "The city’s meeting point where Rustaveli Avenue, Sololaki and the Old Town converge — around the golden St. George monument.",
     "heroBtnPlan": "Plan your visit",
     "heroBtnMap": "Google Maps",
@@ -660,10 +667,10 @@ export const ui: Record<Locale, UI> = {
     }
   },
   "ru": {
-    "metaTitle": "Площадь Свободы в Тбилиси — Liberty Square, карта и посещение",
-    "metaDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Независимый путеводитель.",
-    "ogTitle": "Площадь Свободы в Тбилиси — Liberty Square, карта и посещение",
-    "ogDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Независимый путеводитель.",
+    "metaTitle": "Площадь Свободы в Тбилиси (Liberty Square) — карта, история и путеводитель",
+    "metaDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Бесплатно, открыто круглосуточно; станция метро (линия 1) выходит прямо на площадь. Независимый путеводитель.",
+    "ogTitle": "Площадь Свободы в Тбилиси (Liberty Square) — карта, история и путеводитель",
+    "ogDescription": "Площадь Свободы в Тбилиси: точное местоположение, история Liberty Square, датированные часы Maps, планирование транспорта и культурных остановок. Бесплатно, открыто круглосуточно; станция метро (линия 1) выходит прямо на площадь. Независимый путеводитель.",
     "ogImageAlt": "Оригинальная схема · не фотография и не точная карта",
     "heroImgAlt": "Оригинальная схема · не фотография и не точная карта",
     "nightImgAlt": "Оригинальная схема · не фотография и не точная карта",
@@ -678,7 +685,7 @@ export const ui: Record<Locale, UI> = {
     },
     "heroEyebrow": "Исторический центр Тбилиси",
     "heroTitleMain": "Площадь Свободы",
-    "heroTitleSub": "(Liberty Square · Тбилиси)",
+    "heroTitleSub": "(Liberty Square · Тбилиси, Грузия)",
     "heroSub": "Городская точка встречи, где проспект Руставели, Сололаки и Старый город сходятся у золотого памятника Святого Георгия.",
     "heroBtnPlan": "Спланировать визит",
     "heroBtnMap": "Google Maps",
