@@ -6,7 +6,7 @@
  */
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const blocked = [
@@ -16,6 +16,14 @@ const blocked = [
   ['ca-pub', '-'].join(''),
   ['adsby', 'google'].join(''),
 ];
+const adsLayouts = new Set(["src/components/GuidePage.astro","src/components/GuideArticle.astro"]);
+const publisher = blocked[3] + '9279583389810634';
+const adsMarkup = '<head>' + [
+  '',
+  `    <meta name="google-adsense-account" content="${publisher}" />`,
+  `    <template id="adsense-verification-disabled"><script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/${blocked[4]}.js?client=${publisher}" crossorigin="anonymous"></script></template>`,
+].join('\n');
+const approvedSeller = "google.com, pub-9279583389810634, DIRECT, f08c47fec0942fa0\n";
 const textExt = new Set(['.astro', '.ts', '.js', '.mjs', '.json', '.jsonc', '.css', '.txt', '.yaml', '.yml', '.svg', '.webmanifest']);
 const violations = [];
 
@@ -28,13 +36,29 @@ async function walk(dir) {
       const dot = entry.name.lastIndexOf('.');
       const ext = dot >= 0 ? entry.name.slice(dot) : '';
       if (!textExt.has(ext)) continue;
-      const text = await readFile(full, 'utf8');
-      for (const token of blocked) if (text.includes(token)) violations.push(`${relative(root, full)} contains ${token}`);
+      const path = relative(root, full).split(sep).join('/');
+      let text = await readFile(full, 'utf8');
+      if (adsLayouts.has(path)) {
+        if (text.split(adsMarkup).length !== 2) {
+          violations.push(`${path} must include exactly one approved inert AdSense block in its head`);
+        } else {
+          text = text.replace(adsMarkup, '<head>');
+        }
+      }
+      for (const token of blocked) if (text.includes(token)) violations.push(`${path} contains ${token}`);
     }
   }
 }
 
 await walk(root);
+
+for (const path of adsLayouts) {
+  if (!existsSync(join(root, path))) violations.push(`${path} must exist`);
+}
+const sellerPath = join(root, 'public', 'ads.txt');
+if (!existsSync(sellerPath) || await readFile(sellerPath, 'utf8') !== approvedSeller) {
+  violations.push('public/ads.txt must contain the exact approved seller record');
+}
 
 const config = await readFile(join(root, 'src', 'config.ts'), 'utf8');
 if (!config.includes("export const DOMAIN = 'freedomsquaretbilisi.com';")) {
